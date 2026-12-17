@@ -21,13 +21,15 @@ Many OIDC IdPs (Zitadel, Auth0, etc.) emit purely-numeric `sub` claims (e.g. `36
 
 On read, the inner `getRoles()` receives an `int` where it expects a `string`, breaking the role manager (key not found, empty result, or fatal `TypeError`).
 
-[`casbinSafeSubject()`](../../src/oihana/auth/helpers/casbinSafeSubject.php) prefixes purely-digital strings with `n_`:
+[`casbinSafeSubject()`](../../src/oihana/auth/helpers/casbinSafeSubject.php) prefixes purely-digital strings with `n_` ([`CasbinSubject::NUMERIC_PREFIX`](../../src/oihana/auth/enums/CasbinSubject.php)):
 
 ```php
 '364646423545321675' → 'n_364646423545321675'
 'role_73478334'      → 'role_73478334'   (already prefixed, no-op)
 'alice'              → 'alice'           (no-op)
 ```
+
+The subject of a service (machine to machine) is its key after `CasbinSubject::SERVICE_PREFIX` — `service:abc123` — and goes through `casbinSafeSubject()` as well. Code that recognises or builds a subject reads these two constants rather than writing `n_` or `service:`.
 
 The normalisation is **symmetric**: every subject written through one path must be read through the same path. If you write `n_…` and read `…` raw, Casbin returns `[]` with no error — a silent bug.
 

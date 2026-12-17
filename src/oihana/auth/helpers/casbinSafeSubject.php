@@ -2,6 +2,8 @@
 
 namespace oihana\auth\helpers ;
 
+use oihana\auth\enums\CasbinSubject;
+
 /**
  * Normalises a Casbin subject so it never collides with PHP's silent
  * coercion of purely numeric array keys to `int`.
@@ -37,12 +39,12 @@ namespace oihana\auth\helpers ;
  * casbinSafeSubject( 'n_364646423545321675' ) ; // 'n_364646423545321675' (idempotent)
  * ```
  *
- * @see docs/fr/auth/tips.md For the canonical authoring rule.
+ * @see CasbinSubject::NUMERIC_PREFIX The prefix put before a subject made of digits only.
  *
  * @author  Marc Alcaraz
  * @package oihana\auth\helpers
  */
 function casbinSafeSubject( string $subject ) :string
 {
-    return ctype_digit( $subject ) ? 'n_' . $subject : $subject ;
+    return ctype_digit( $subject ) ? CasbinSubject::NUMERIC_PREFIX . $subject : $subject ;
 }

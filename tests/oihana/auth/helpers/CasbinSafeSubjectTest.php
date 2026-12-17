@@ -2,6 +2,8 @@
 
 namespace tests\oihana\auth\helpers;
 
+use oihana\auth\enums\CasbinSubject;
+
 use PHPUnit\Framework\TestCase;
 
 use function oihana\auth\helpers\casbinSafeSubject;
@@ -57,5 +59,17 @@ class CasbinSafeSubjectTest extends TestCase
         $this->assertSame( '12345a' , casbinSafeSubject( '12345a' ) ) ;
         $this->assertSame( 'a12345' , casbinSafeSubject( 'a12345' ) ) ;
         $this->assertSame( '123-456' , casbinSafeSubject( '123-456' ) ) ;
+    }
+
+    public function testNumericPrefixIsTheOneOfCasbinSubject() :void
+    {
+        $this->assertSame( CasbinSubject::NUMERIC_PREFIX . '42' , casbinSafeSubject( '42' ) ) ;
+        $this->assertSame( 'n_' , CasbinSubject::NUMERIC_PREFIX ) ;
+    }
+
+    public function testServiceSubjectPassesThrough() :void
+    {
+        $this->assertSame( 'service:abc123' , CasbinSubject::SERVICE_PREFIX . 'abc123' ) ;
+        $this->assertSame( 'service:12345' , casbinSafeSubject( CasbinSubject::SERVICE_PREFIX . '12345' ) ) ;
     }
 }

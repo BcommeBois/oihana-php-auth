@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `oihana\auth\enums\CasbinSubject` : the prefixes of a Casbin subject. `NUMERIC_PREFIX` (`n_`) is the prefix `casbinSafeSubject()` puts before a subject made of digits only ; `SERVICE_PREFIX` (`service:`) is the prefix of the subject of a service, whose key follows it (`service:abc123`). Code that recognises or builds a subject reads them rather than writing the prefixes again — an application that copies the rule of `casbinSafeSubject()` instead of calling it keeps computing the former form the day the rule changes, and looks for a subject that is not there.
+
+### Changed
+
+- `casbinSafeSubject()` reads its prefix from `CasbinSubject::NUMERIC_PREFIX`. Its result does not change. Its docblock no longer points to `docs/fr/auth/tips.md`, a page of an application, not of the library ; it points to the constant.
+- Documentation : `wiki/{fr,en}/tips.md` names the two constants, and says how the subject of a service is written.
+
 ## [0.4.0] - 2026-11-24
 
 The JWKS keys survive an identity provider that is out of reach, and a token

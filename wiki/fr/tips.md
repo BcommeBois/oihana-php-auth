@@ -21,13 +21,15 @@ Beaucoup d'IdP OIDC (Zitadel, Auth0, etc.) émettent des `sub` purement numériq
 
 Au moment de la lecture, le `getRoles()` interne reçoit un `int` là où il attend un `string`, le matcher déraille (clé introuvable, retour vide, ou fatal `TypeError`).
 
-[`casbinSafeSubject()`](../../src/oihana/auth/helpers/casbinSafeSubject.php) préfixe les chaînes purement numériques par `n_` :
+[`casbinSafeSubject()`](../../src/oihana/auth/helpers/casbinSafeSubject.php) préfixe les chaînes purement numériques par `n_` ([`CasbinSubject::NUMERIC_PREFIX`](../../src/oihana/auth/enums/CasbinSubject.php)) :
 
 ```php
 '364646423545321675' → 'n_364646423545321675'
 'role_73478334'      → 'role_73478334'   (déjà préfixé, no-op)
 'alice'              → 'alice'           (no-op)
 ```
+
+Le sujet d'un service (machine à machine) est sa clé derrière `CasbinSubject::SERVICE_PREFIX` — `service:abc123` — et passe lui aussi par `casbinSafeSubject()`. Un code qui reconnaît ou construit un sujet lit ces deux constantes plutôt que d'écrire `n_` ou `service:`.
 
 La normalisation est **symétrique** : tout sujet écrit par une voie doit être relu par la même voie. Si on écrit `n_…` et qu'on lit `…` brut, Casbin renvoie `[]` sans erreur — c'est un bug silencieux.
 
