@@ -99,7 +99,7 @@ Gardent des valeurs de query params, des clés de filtre ou des actions transver
 | `PARAM:skin.offers.full` | Autorise `?skin=offers.full` sur une route existante |
 | `PARAM:filter.<clé>` | Autorise un filtre spécifique |
 | `PARAM:export.<format>` | Autorise un format d'export |
-| `PARAM:bypass.level.hierarchy` | Outrepasse une règle métier transversale |
+| `PARAM:discount.limit.override` | Outrepasse une règle métier, ici la remise maximale |
 
 Exemple :
 

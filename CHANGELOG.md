@@ -15,6 +15,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `casbinSafeSubject()` reads its prefix from `CasbinSubject::NUMERIC_PREFIX`. Its result does not change. Its docblock no longer points to `docs/fr/auth/tips.md`, a page of an application, not of the library ; it points to the constant.
 - Documentation : `wiki/{fr,en}/tips.md` names the two constants, and says how the subject of a service is written.
+- Documentation : `wiki/{fr,en}/capabilities.md` and `wiki/{fr,en}/permissions.md` take another example of a capability that overrides a business rule, `PARAM:discount.limit.override`.
+
+### Removed
+
+- **BREAKING** — `UsersPermissionsTrait::USERS_BYPASS_LEVEL_HIERARCHY` (`users:bypass.level.hierarchy`), also read as `AuthPermissions::USERS_BYPASS_LEVEL_HIERARCHY`. The permission was meant to lift the rule of the role levels. `oihana/php-api` had no effect to give it for the email and the photo of an account, and for the account itself only when the controller declared its capabilities on `/users`, which nothing said. The rule has no exception any more. An application that names it takes the line out of its definitions, and the permission out of its base.
 
 ## [0.4.0] - 2026-11-24
 

@@ -62,7 +62,7 @@ The [`CapabilityMode`](../../src/oihana/auth/enums/CapabilityMode.php) enum:
 
 ### When to use `REQUIRE`
 
-The normal mode for a **sensitive** capability whose access must be explicitly granted. Examples: `?skin=offers.full` (financial data), `?export=true` (heavy export), `PARAM:bypass.level.hierarchy` (overriding a business rule).
+The normal mode for a **sensitive** capability whose access must be explicitly granted. Examples: `?skin=offers.full` (financial data), `?export=true` (heavy export), `PARAM:discount.limit.override` (going over the maximum discount).
 
 ### When to use `DENY`
 
@@ -90,7 +90,7 @@ UX-friendly: when a natural fallback exists. Typically `?skin=offers.full` → f
 
 ### When to use `STRICT`
 
-When no reasonable fallback exists, or for side-effect actions. Typically `PARAM:bypass.level.hierarchy` on `PATCH /users/{id}`: no half-measure, allow or deny.
+When no reasonable fallback exists, or for side-effect actions. Typically `PARAM:discount.limit.override` on `PATCH /orders/{id}`: no half-measure, allow or deny.
 
 ## Declaring a capability — `Capability::*` block
 

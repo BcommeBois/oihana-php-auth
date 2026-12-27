@@ -99,7 +99,7 @@ Gate query-param values, filter keys or transversal actions **inside** an alread
 | `PARAM:skin.offers.full` | Allow `?skin=offers.full` on an existing route |
 | `PARAM:filter.<key>` | Allow a specific filter |
 | `PARAM:export.<format>` | Allow an export format |
-| `PARAM:bypass.level.hierarchy` | Override a transversal business rule |
+| `PARAM:discount.limit.override` | Override a business rule, here the maximum discount |
 
 Example:
 

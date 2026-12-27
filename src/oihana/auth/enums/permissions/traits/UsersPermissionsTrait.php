@@ -51,23 +51,6 @@ trait UsersPermissionsTrait
     public const string USERS_PERMISSIONS_EFFECTIVE_GET = 'users.permissions.effective:get' ;
 
     /**
-     * Bypass the strict role-level hierarchy rule on PATCH / DELETE
-     * `/users/{id}`. When granted, the caller can mutate users whose
-     * maximum role level is greater than or equal to their own.
-     *
-     * Gated by the `users:bypass.level.hierarchy` subject, typed as a
-     * `PARAM:bypass.level.hierarchy` Casbin action. Reserved for
-     * service / compliance accounts ; not granted to any role by
-     * default, including `superadmin`. Two superadmins therefore
-     * cannot mutate each other unless one is explicitly granted this
-     * bypass — by design, the strict hierarchy rule is a security
-     * invariant, the bypass is an audited escape hatch.
-     *
-     * @see \oihana\api\controllers\auth\traits\LevelHierarchyGuardTrait
-     */
-    public const string USERS_BYPASS_LEVEL_HIERARCHY = 'users:bypass.level.hierarchy' ;
-
-    /**
      * Allows reading the lifecycle status of a user through the
      * dedicated route `GET /users/{id}/status`.
      *
